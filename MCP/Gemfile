@@ -1,0 +1,9 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+gem "dotenv", "~> 3.2"
+gem "mcp"
+gem "puma"
+gem "railties", "~> 8.1"
+gem "tzinfo-data", platforms: :windows

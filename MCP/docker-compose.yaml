@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    image: rag_mcp:local
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    environment:
+      RAILS_ENV: development
+      APP_LOCALE: ${APP_LOCALE:-ru}
+    healthcheck:
+      test: ["CMD", "ruby", "-rnet/http", "-e", "exit Net::HTTP.get_response(URI('http://127.0.0.1:3000/up')).is_a?(Net::HTTPSuccess)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
