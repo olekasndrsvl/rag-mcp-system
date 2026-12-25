@@ -7,6 +7,8 @@ services:
     environment:
       RAILS_ENV: development
       APP_LOCALE: ${APP_LOCALE:-ru}
+      RAG_URL: ${RAG_URL:-http://host.docker.internal:8765}
+      ES_URL: ${ES_URL:-http://host.docker.internal:5000}
     healthcheck:
       test: ["CMD", "ruby", "-rnet/http", "-e", "exit Net::HTTP.get_response(URI('http://127.0.0.1:3000/up')).is_a?(Net::HTTPSuccess)"]
       interval: 15s

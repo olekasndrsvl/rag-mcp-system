@@ -2,7 +2,7 @@ server = MCP::Server.new(
   name: "rag_mcp",
   title: "RAG MCP Server",
   version: "0.1.0",
-  tools: []
+  tools: [RagQueryTool, GetFactsTool, ForwardInferenceTool, BackwardInferenceTool]
 )
 transport = MCP::Server::Transports::StreamableHTTPTransport.new(server)
 
